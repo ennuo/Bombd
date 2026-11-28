@@ -401,3 +401,4 @@ FodyWeavers.xsd
 **/bombd.json
 **/bombd.example.json
 **/*.pfx
+data/

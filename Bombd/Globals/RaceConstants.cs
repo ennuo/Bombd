@@ -6,7 +6,8 @@ public class RaceConstants
     
     public static readonly RaceConstants ModNation = new()
     {
-        EventCountdownTime = 5000,
+        EventCountdownTimeMin = 5000,
+        EventCountdownTimeMax = 10000,
         GameRoomCountdownTime = 25000,
         GameRoomTimerRacerLock = 25000,
         GameRoomTimerLock = 20000,
@@ -15,7 +16,8 @@ public class RaceConstants
 
     public static readonly RaceConstants Ranked = new()
     {
-        EventCountdownTime = 5000,
+        EventCountdownTimeMin = 5000,
+        EventCountdownTimeMax = 10000,
         GameRoomCountdownTime = 60000,
         GameRoomTimerRacerLock = 25000,
         GameRoomTimerLock = 20000,
@@ -25,7 +27,8 @@ public class RaceConstants
     
     public static readonly RaceConstants Karting = new()
     {
-        EventCountdownTime = 5000,
+        EventCountdownTimeMin = 5000,
+        EventCountdownTimeMax = 10000,
         GameRoomCountdownTime = 60000,
         GameRoomTimerRacerLock = 5000,
         GameRoomTimerLock = 5000,
@@ -33,9 +36,14 @@ public class RaceConstants
     };
     
     /// <summary>
-    ///     How long the 3...2...1... timer lasts
+    ///     Minimum duration of the 3...2...1... timer, in milliseconds
     /// </summary>
-    public int EventCountdownTime { get; set; } = 5000;
+    public int EventCountdownTimeMin { get; set; }
+
+    /// <summary>
+    ///     Maximum duration of the 3...2...1... timer, in milliseconds
+    /// </summary>
+    public int EventCountdownTimeMax { get; set; }
     
     /// <summary>
     ///     How long the countdown timer in rooms last in milliseconds
