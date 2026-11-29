@@ -1999,7 +1999,10 @@ public class SimServer
                         List<GamePlayer> racers = _players.Where(player => !player.IsSpectator).ToList();
                         if (racers.All(x => (x.State.Flags & PlayerStateFlags.ReadyForEvent) != 0))
                         {
-                            int countdown = TimeHelper.LocalTime + _raceConstants.EventCountdownTime;
+                            int eventCountdownTime = Random.Shared.Next(
+                                _raceConstants.EventCountdownTimeMin,
+                                _raceConstants.EventCountdownTimeMax + 1);
+                            int countdown = TimeHelper.LocalTime + eventCountdownTime;
                             Broadcast(countdown, NetMessageType.EventStart);
                             RaceState = RaceState.Racing;
                             // Since the race has started, clear all the race load flags for next time
