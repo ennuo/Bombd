@@ -58,6 +58,7 @@ public class SimServer
     private int _raceStateEndTime;
     private float _pausedTimeRemaining;
     private string _destination = Destination.GameRoom;
+    private bool _eventRestart;
 
     private readonly Dictionary<int, int> _gridOrder = new();
     
@@ -1570,6 +1571,9 @@ public class SimServer
                     AssignRandomNis(settings);
                     _raceSettings = CreateSystemSyncObject(settings, NetObjectType.RaceSettings);
                 }
+
+                //TODO: figure out why the game doesn't load the level if the settings are updated before
+                if (_eventRestart && (player.State.Flags & PlayerStateFlags.GameRoomReady) != 0) _eventRestart = false;
                 break;
             }
             case NetMessageType.VoipPacket:
@@ -1778,8 +1782,9 @@ public class SimServer
             var votes = _votePackage.Value;
             int trackId = votes.FinishVote();
             _votePackage.Sync();
+            _eventRestart = trackId == _raceSettings.Value.CreationId;
             
-            Logger.LogDebug<SimServer>($"Vote finalized, winner is {trackId}!");
+            Logger.LogDebug<SimServer>($"Vote finalized, winner is {trackId}! restarting event {_eventRestart}");
         }
     }
 
@@ -1901,6 +1906,9 @@ public class SimServer
         // the current players in the lobby.
         if (_raceSettings != null && room.State < RoomState.RaceInProgress)
         {
+            if (_eventRestart)
+                Broadcast(_raceSettings.Value.CreationId, NetMessageType.EventRestart);
+            
             int numReadyPlayers =
                 _players.Count(x => (x.State.Flags & PlayerStateFlags.GameRoomReady) != 0 && x.State.Away == 0);
             bool hasMinPlayers = numReadyPlayers >= _raceSettings.Value.MinHumans;
